@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
+
 status=0
 while IFS= read -r -d '' file; do
   if ! grep -q '^sops:' "$file" || ! grep -q 'ENC\[AES256_GCM' "$file"; then
