@@ -56,7 +56,7 @@ def main() -> int:
                 print(f"{kfile.relative_to(ROOT)}: patch '{path}' does not exist")
                 errors += 1
 
-    # Flux Kustomization objects must point at a path that exists and has a kustomization.yaml.
+    # Flux Kustomization objects must point at a path that exists and has a kustomization.yaml
     for ffile in sorted((ROOT / "clusters").rglob("*.yaml")):
         for doc in yaml.safe_load_all(ffile.read_text()):
             if not isinstance(doc, dict) or doc.get("kind") != "Kustomization":
